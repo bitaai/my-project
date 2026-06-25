@@ -1,0 +1,62 @@
+import math
+
+def show_menu():
+    print("\n" + "="*40)
+    print(" advance calculatir")
+    print("1. addition (+)")
+    print("2. subtraction (-)")
+    print("3. multiplication (*)")
+    print("4. division (/)")
+    print("5. power (^)")
+    print("6. root (√)")
+    print("7. Exit")
+    print("="*40)
+
+def get_number(prompt):
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("erorr: please enter valid number!")
+
+def calculator():
+    while True:
+        show_menu()
+        choice = input("select(1-7) : \n "
+        
+        if choice == '7':
+            print("goodby!")
+            break
+        
+        if choice == '6':
+            num = get_number("please enter number:\n ")
+            if num < 0:
+                print(" erorr: negative square root is not allowed.!")
+            else:
+                print(f" root {num} = {math.sqrt(num)}")
+            continue
+        
+        if choice in ['1', '2', '3', '4', '5']:
+            num1 = get_number("number one: ")
+            num2 = get_number(" number tow: ")
+            
+            operations = {
+                '1': ('+', lambda a, b: a + b),
+                '2': ('-', lambda a, b: a - b),
+                '3': ('*', lambda a, b: a * b),
+                '4': ('/', lambda a, b: a / b if b != 0 else None),
+                '5': ('^', lambda a, b: a ** b)
+            }
+            
+            sign, func = operations[choice]
+            result = func(num1, num2)
+            
+            if result is None:
+                print(" erorr: division by zero is not allowed !")
+            else:
+                print(f" {num1} {sign} {num2} = {result}")
+        else:
+            print("erorr:  Invalid selection!")
+
+if __name__ == "__main__":
+    calculator()
